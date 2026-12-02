@@ -407,13 +407,14 @@ void lcd_display_by_time() {
     if (screen_number != last_screen_number) {
         // Only update the screen if the screen number has changed
 
-        // At the start of each rotation cycle, alternate the CPU-screen
-        // header between hostname and IP address. Screen 0 (CPU) is the
-        // only page that redraws the header, and it persists visually
-        // through the ram/temp/disk pages, so this shows the hostname for
-        // one full cycle and the IP address for the next.
+        // Alternate the CPU-screen header between hostname and IP address
+        // by the clock: hostname on even minutes, IP address on odd ones.
+        // Screen 0 (CPU) is the only page that redraws the header, and it
+        // persists visually through the ram/temp/disk pages. Taking the
+        // choice from the clock, not from a toggle, keeps every rack display
+        // in step however long each one has been running.
         if (screen_number == 0) {
-            show_hostname = !show_hostname;
+            show_hostname = ((seconds_past_hour / 60) % 2) == 0;
         }
 
         switch (screen_number) {
